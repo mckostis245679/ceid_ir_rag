@@ -23,11 +23,13 @@ def parse_cf_file(f,cf_dict):
             cf_dict[record_dict["RN"]]=record_dict
 
 
-
-
 files=["cf74","cf75","cf76","cf77","cf78","cf79"]
 
-cf_dict={}
-for f in files:
-   parse_cf_file(f,cf_dict)
-print(cf_dict)
+def parse_all():
+    cf_dict={}
+    for f in files:
+        parse_cf_file(f,cf_dict)
+    return cf_dict
+
+if __name__ == "__main__":
+    print(len(parse_all()), "papers parsed.")
